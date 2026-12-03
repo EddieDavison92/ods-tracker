@@ -7,7 +7,7 @@ import { EmptyState, Panel } from '@/components/field'
 import { GroupIcon } from '@/components/group-badge'
 import { StatTile } from '@/components/stat'
 import { fetchActivity, fetchChanges, fetchFacets, fetchMeta, fetchScopes, optional } from '@/lib/api'
-import { formatDate, formatMonth, formatNumber, formatRelative } from '@/lib/format'
+import { formatMonth, formatNumber, formatRelative } from '@/lib/format'
 import { isStale } from '@/lib/freshness'
 import { FAMILY_LABELS, FAMILY_ORDER, GROUPS, type GroupKey } from '@/lib/groups'
 import { type Query } from '@/lib/href'
@@ -63,7 +63,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <span className={`h-1.5 w-1.5 rounded-full ${stale ? 'bg-amber-400' : 'bg-emerald-400'}`} />
               {stale ? 'Last updated' : 'Updated'} {formatRelative(meta.lastSyncAt) ?? 'at an unknown time'}
               {stale ? ' (sync may be failing)' : ''} · history since{' '}
-              {meta.historyFrom ? formatDate(meta.historyFrom) : '2018'}
+              {meta.historyFrom?.slice(0, 4) ?? '2018'}
             </p>
           ) : null}
           <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
