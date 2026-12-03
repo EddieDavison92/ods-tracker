@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <p className="font-medium text-foreground">ODS Tracker</p>
               <p>
                 A free, independent way to explore NHS organisation data for England, with change history since{' '}
-                {meta?.historyFrom ? formatDate(meta.historyFrom) : '2018'}. Not affiliated with NHS England or the official ODS Portal.{' '}
+                {meta?.historyFrom?.slice(0, 4) ?? '2018'}. Not affiliated with NHS England or the official ODS Portal.{' '}
                 <Link href="/about" className="text-primary hover:underline">About</Link>
               </p>
             </div>
