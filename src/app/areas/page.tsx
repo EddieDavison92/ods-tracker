@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { EmptyState, PageHeading } from '@/components/field'
 import { GroupIcon } from '@/components/group-badge'
 import { fetchScopes, optional } from '@/lib/api'

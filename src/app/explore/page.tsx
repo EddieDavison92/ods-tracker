@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Download, Search } from 'lucide-react'
 import { EmptyState, PageHeading, Pagination, Segmented, fieldClass } from '@/components/field'
 import { GroupIcon } from '@/components/group-badge'

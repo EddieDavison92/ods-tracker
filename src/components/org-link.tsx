@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { cn } from '@/lib/utils'
 import { displayName } from '@/lib/names'
 import type { OrgRef } from '../../worker/src/api/types'

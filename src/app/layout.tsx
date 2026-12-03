@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense, type ReactNode } from 'react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import localFont from 'next/font/local'
 import './globals.css'
 import { RouteFocus } from '@/components/route-focus'

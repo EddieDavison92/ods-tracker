@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Download } from 'lucide-react'
 import { Field, PageHeading, Panel, fieldClass } from '@/components/field'
 import { API_BASE, fetchScopes, optional } from '@/lib/api'
