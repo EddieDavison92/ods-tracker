@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Download, Rss } from 'lucide-react'
 import { ActivityChart } from '@/components/activity-chart'
 import { ChangeList } from '@/components/change-list'

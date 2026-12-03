@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { notFound } from 'next/navigation'
 import { ChevronRight, ExternalLink, Globe, Info, MapPin, Phone, Rss } from 'lucide-react'
 import { ChangeList } from '@/components/change-list'
