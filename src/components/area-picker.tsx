@@ -6,6 +6,7 @@ import * as Popover from '@radix-ui/react-popover'
 import { Check, ChevronDown, ChevronRight, MapPin, Search } from 'lucide-react'
 import { displayName } from '@/lib/names'
 import { suggest } from '@/lib/suggest'
+import { codeParam } from '@/lib/params'
 import { cn } from '@/lib/utils'
 import { isLiveArea, scopeLabel } from '@/lib/scopes'
 import type { ScopeOption, Scopes, Suggestion } from '../../worker/src/api/types'
@@ -22,12 +23,12 @@ export function AreaPicker({ scopes, tone = 'dark' }: { scopes: Scopes; tone?: '
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
-  const current = params.get('scope')
+  const current = codeParam(params.get('scope') ?? undefined)
   const scoped = SCOPED_PATHS.includes(pathname)
   const [open, setOpen] = useState(false)
   const [filter, setFilter] = useState('')
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
-  const [pcns, setPcns] = useState<Suggestion[]>([])
+  const [pcns, setPcns] = useState<{ filter: string; items: Suggestion[] }>()
   const [pcnName, setPcnName] = useState<Record<string, string>>({})
 
   const known = [...scopes.regions, ...scopes.icbs, ...scopes.sicbls].some((s) => s.code === current)
@@ -50,19 +51,29 @@ export function AreaPicker({ scopes, tone = 'dark' }: { scopes: Scopes; tone?: '
   // PCNs matching the filter by name (not part of the area tree).
   useEffect(() => {
     if (f.length < 3) return
+    let cancelled = false
     const t = setTimeout(() => {
       suggest(f, 'pcn')
-        .then((items) => setPcns(items.filter((i) => i.status === 'Active').slice(0, 6)))
-        .catch(() => setPcns([]))
+        .then((items) => {
+          if (!cancelled) setPcns({ filter: f, items: items.filter((i) => i.status === 'Active').slice(0, 6) })
+        })
+        .catch(() => {
+          if (!cancelled) setPcns({ filter: f, items: [] })
+        })
     }, 200)
-    return () => clearTimeout(t)
+    return () => {
+      cancelled = true
+      clearTimeout(t)
+    }
   }, [f])
 
   const select = (code: string | null) => {
     setOpen(false)
+    setFilter('')
     const next = new URLSearchParams(scoped ? params.toString() : '')
     next.delete('offset')
     next.delete('before')
+    next.delete('cursor')
     if (code) next.set('scope', code)
     else next.delete('scope')
     const qs = next.toString()
@@ -87,7 +98,7 @@ export function AreaPicker({ scopes, tone = 'dark' }: { scopes: Scopes; tone?: '
         : [],
     [f, scopes],
   )
-  const pcnMatches = f.length >= 3 ? pcns : []
+  const pcnMatches = pcns?.filter === f ? pcns.items : []
   const label = current && !known ? pcnName[current] ?? current : scopeLabel(scopes, current)
 
   const Row = ({ s, depth, expandable }: { s: ScopeOption; depth: number; expandable?: boolean }) => (
@@ -132,7 +143,7 @@ export function AreaPicker({ scopes, tone = 'dark' }: { scopes: Scopes; tone?: '
           type="button"
           aria-label={`Area: ${label}. Change area`}
           className={cn(
-            'inline-flex h-9 max-w-[16rem] items-center gap-2 rounded-lg px-3 text-sm transition focus-visible:outline-hidden focus-visible:ring-2',
+            'inline-flex h-9 max-w-full items-center gap-1 rounded-lg px-2 text-sm transition focus-visible:outline-hidden focus-visible:ring-2 sm:max-w-[16rem] sm:gap-2 sm:px-3',
             tone === 'dark'
               ? 'bg-white/10 text-white ring-1 ring-inset ring-white/15 hover:bg-white/15 focus-visible:ring-white/80'
               : 'border bg-card shadow-xs hover:bg-accent focus-visible:ring-ring/40',
@@ -158,10 +169,7 @@ export function AreaPicker({ scopes, tone = 'dark' }: { scopes: Scopes; tone?: '
               id="area-filter"
               autoFocus
               value={filter}
-              onChange={(e) => {
-                setFilter(e.target.value)
-                if (e.target.value.trim().length < 3) setPcns([])
-              }}
+              onChange={(e) => setFilter(e.target.value)}
               onKeyDown={(e) => {
                 // Enter picks the first match.
                 if (e.key === 'Enter') {
@@ -200,7 +208,7 @@ export function AreaPicker({ scopes, tone = 'dark' }: { scopes: Scopes; tone?: '
                 ))}
                 {!matches.length && !pcnMatches.length ? (
                   <p className="px-2 py-4 text-center text-sm text-muted-foreground">
-                    No areas match. Areas are NHS regions, ICBs, Sub-ICB locations and PCNs; to find places, search a name or postcode instead.
+                    {f.length >= 3 && pcns?.filter !== f ? 'Searching for PCNs…' : 'No areas match. To find a place, search by name or postcode.'}
                   </p>
                 ) : null}
               </>

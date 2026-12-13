@@ -22,7 +22,7 @@ const pages = [
   ['/changes', 200], ['/changes?kinds=all&period=all', 200], ['/changes?kinds=lifecycle&period=30d&group=gp', 200],
   ['/changes?kinds=identity&period=1y&scope=Z9B2Z', 200], ['/changes?kinds=membership&group=trust,trust_site', 200],
   ['/changes?before=abc&kinds=bogus&period=x&group=zzz', 200], ['/changes?scope=93C', 200],
-  ['/areas', 200], ['/export', 200], ['/export?scope=Z9B2Z', 200],
+  ['/areas', 200], ['/export', 200], ['/export?scope=Z9B2Z', 200], ['/about', 200], ['/docs', 200],
   ['/practices', 200], ['/pcns', 200], ['/search?q=boots', 200],
   ['/org/F83004', 200], ['/org/f83004', 200], ['/org/Y00057', 200], ['/org/nope!!', 404], ['/org/ZZZZZZ9', 404],
   ['/does-not-exist', 404],

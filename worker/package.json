@@ -16,9 +16,9 @@
     "spot-check": "node scripts/spot-check.ts"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
-    "fflate": "^0.8.3",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.155.0"
+    "@types/node": "^24.19.5",
+    "fflate": "^0.8.4",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
   }
 }
