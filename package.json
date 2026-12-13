@@ -12,7 +12,8 @@
     "qa:api": "node worker/scripts/smoke-api.ts",
     "qa:weekly": "node worker/scripts/weekly-check.ts",
     "qa:weekly:full": "node worker/scripts/weekly-check.ts --smoke",
-    "qa:crawl": "node scripts/qa-crawl.mjs"
+    "qa:crawl": "node scripts/qa-crawl.mjs",
+    "qa:journeys": "node scripts/qa-journeys.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.4",

@@ -75,8 +75,12 @@ npm run qa:weekly       # Monday checkup: sync health, ORD drift, samples
 npm run qa:weekly:full  # weekly + full API contract smoke
 npm run qa:api          # API contract smoke
 npm run qa:crawl        # Playwright crawl of the site
+npm run qa:journeys     # Search, filters, GP history and mobile navigation
 cd worker && npm run spot-check   # D1 vs epraccur/ORD
 ```
+
+Both Playwright scripts take a site URL as their first argument. For a local check,
+run `npm run build` then `npm start -- -p 3100` in a separate terminal.
 
 ## API
 
