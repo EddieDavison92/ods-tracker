@@ -66,6 +66,7 @@ export default function AboutPage() {
             <ul className="list-disc space-y-1 pl-5">
               <li>Before September 2026, changes are dated to the monthly release that first showed them, so a reorganisation such as April 2020 appears as one spike.</li>
               <li>Each organisation&apos;s type is worked out from its ODS roles; the mapping is listed in the <Link href="/docs" className={link}>API docs</Link>.</li>
+              <li>Area filters follow ODS relationships. A practice can belong to a different ICB from the one covering its postcode. If ODS has no ICB link, the field can be blank.</li>
               <li>Where ODS itself is out of date or inconsistent, this site shows what ODS says.</li>
             </ul>
             <p className="text-muted-foreground">

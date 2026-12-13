@@ -15,7 +15,7 @@ export function dateParam(v: QueryValue): string | undefined {
   const s = firstParam(v)?.trim()
   if (!s || !DATE_RE.test(s)) return undefined
   const d = new Date(`${s}T00:00:00Z`)
-  return Number.isNaN(d.getTime()) || d.getUTCFullYear() < 1900 ? undefined : s
+  return d.getUTCFullYear() >= 1900 && d.toISOString().slice(0, 10) === s ? s : undefined
 }
 
 export function groupParam(v: QueryValue): GroupKey | undefined {

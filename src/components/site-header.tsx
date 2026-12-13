@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { Network } from 'lucide-react'
 import { AreaPicker } from '@/components/area-picker'
 import { CommandSearch } from '@/components/command-search'
+import { codeParam } from '@/lib/params'
 import { cn } from '@/lib/utils'
 import type { Scopes } from '../../worker/src/api/types'
 
@@ -20,7 +21,7 @@ const focusRing = 'focus-visible:outline-hidden focus-visible:ring-2 focus-visib
 
 export function SiteHeader({ scopes }: { scopes: Scopes }) {
   const pathname = usePathname()
-  const scope = useSearchParams().get('scope')
+  const scope = codeParam(useSearchParams().get('scope') ?? undefined)
   const withScope = (href: string) =>
     scope && !['/areas', '/docs'].includes(href) ? `${href}?scope=${encodeURIComponent(scope)}` : href
 
@@ -33,14 +34,14 @@ export function SiteHeader({ scopes }: { scopes: Scopes }) {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-5">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-5">
         <Link href={withScope('/')} aria-label="ODS Tracker home" className={cn('flex shrink-0 items-center gap-2.5 rounded-lg', focusRing)}>
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary shadow-inner">
             <Network aria-hidden className="h-[18px] w-[18px]" />
           </span>
-          <span className="hidden text-[15px] font-semibold tracking-tight sm:inline">ODS Tracker</span>
+          <span className="text-sm font-semibold tracking-tight sm:text-[15px]">ODS Tracker</span>
         </Link>
-        <div className="min-w-0 flex-1 md:max-w-md">
+        <div className={cn('ml-auto shrink-0', pathname === '/' ? 'lg:order-1' : 'sm:ml-0 sm:flex-1 md:max-w-md')}>
           <CommandSearch />
         </div>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -59,7 +60,7 @@ export function SiteHeader({ scopes }: { scopes: Scopes }) {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto shrink-0">
+        <div className={cn('order-2 min-w-0 sm:shrink-0', pathname !== '/' && 'sm:ml-auto')}>
           <AreaPicker scopes={scopes} />
         </div>
       </div>
@@ -70,7 +71,7 @@ export function SiteHeader({ scopes }: { scopes: Scopes }) {
             href={withScope(item.href)}
             aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
             className={cn(
-              'shrink-0 rounded-md px-3 py-1.5 text-sm text-white/75',
+              'shrink-0 rounded-md px-2 py-1.5 text-sm text-white/75 sm:px-3',
               focusRing,
               pathname.startsWith(item.href) && 'bg-white/10 text-white',
             )}
