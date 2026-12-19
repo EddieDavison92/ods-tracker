@@ -3,7 +3,7 @@
   "name": "ods-tracker-api",
   "main": "src/index.ts",
   "account_id": "e7ffabec5d1df79297886025881e4a03",
-  "compatibility_date": "2026-09-01",
+  "compatibility_date": "2026-12-16",
   "observability": { "enabled": true },
   // Public API at api.ods-tracker.org; the workers.dev address stays on for existing links.
   "routes": [{ "pattern": "api.ods-tracker.org", "custom_domain": true }],

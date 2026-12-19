@@ -7,6 +7,8 @@ first TRUD release in the archive (June 2018); current data is refreshed from th
 - **UI**: Next.js app in the repo root, deployed on Vercel.
 - **API + sync**: Cloudflare Worker in [`worker/`](worker), backed by the D1 database `ods-tracker`.
 
+Use Node.js 26.x for the UI and Worker tooling.
+
 ## Data sources
 
 | Source | Used for |
@@ -37,6 +39,7 @@ hash and diff the same way.
 ```bash
 cd worker
 npm install
+npm run cf-typegen               # repeat after changing wrangler.jsonc
 npm run typecheck && npm test
 npm run dev                      # local API on :8787 (local D1)
 npm run deploy
