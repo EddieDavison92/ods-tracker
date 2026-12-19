@@ -2,6 +2,9 @@
   "name": "ods-tracker",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "homepage": "https://ods-tracker.org",
   "scripts": {
     "dev": "next dev",
@@ -16,32 +19,32 @@
     "qa:journeys": "node scripts/qa-journeys.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.3.4",
-    "@radix-ui/react-popover": "^1.3.4",
-    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-dialog": "^1.3.6",
+    "@radix-ui/react-popover": "^1.4.1",
+    "@radix-ui/react-slot": "^1.5.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.4.0",
-    "lucide-react": "^1.91.0",
-    "next": "^16.5.1",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^24.19.5",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^9",
-    "eslint-config-next": "^16.5.1",
-    "playwright": "^1.66.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "playwright": "^1.66.1",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "minimatch@10": "11.0.10"
+    "minimatch@10": "11.0.19"
   }
 }
